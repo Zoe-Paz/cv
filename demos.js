@@ -188,8 +188,30 @@ const RK=(()=>{const r=rng(97),N=900;
   },bind(v,re){v.querySelector('#k_v').onclick=ev=>{const b=ev.target.closest('button');if(b){st.v=+b.dataset.v;re()}};
     if(st.v===2)for(let j=0;j<6;j++){const el=v.querySelector('#k_'+j);el.oninput=el.onchange=()=>{st.x[j]=el.type==='checkbox'?(el.checked?1:0):+el.value;re();const n=v.querySelector('#k_'+j);if(n)n.focus()}}}}})();
 
-const DEMOS={perfil:P360,rv:RV,dotacion:GD,presencialidad:PR,auditoria:AU,geo:GE,pipeline:PI,riesgo:RK};
-const TITLES={perfil:T('Perfil 360°','360° Profile'),rv:T('Retiro Voluntario','Voluntary Retirement'),dotacion:T('Gestión de dotación','Headcount management'),presencialidad:T('Presencialidad','On-site planning'),auditoria:T('Auditoría de datos','Data audit'),geo:T('Normalización geográfica','Geo standardization'),pipeline:T('SAP → Snowflake','SAP → Snowflake'),riesgo:T('Rotación y riesgo','Turnover and risk')};
+/* ---------- 9. Clima y bienestar ---------- */
+const CL=(()=>{const r=rng(91),Q=['Q1','Q2','Q3','Q4'].map(q=>q+' '+new Date().getFullYear());
+  const DIM=[T('Carga de trabajo','Workload'),T('Liderazgo','Leadership'),T('Reconocimiento','Recognition'),T('Equilibrio vida-trabajo','Work-life balance'),T('Desarrollo','Growth')];
+  const prof=[{he:9,ab:5.8,b:-.5},{he:6,ab:3.9,b:.1},{he:7,ab:4.6,b:-.2},{he:4,ab:3.1,b:.3},{he:3,ab:2.7,b:.45}];
+  const data=DIRS.map((_,d)=>Q.map((_,q)=>{const p=prof[d],drift=(q-1.5)*(d===0?-.12:.05),he=Math.max(1,p.he+(r()-.5)*2-(d===0?0:q*.2)),
+    dims=DIM.map((_,k)=>Math.min(4.8,Math.max(1.8,3.4+p.b+drift+(k===0||k===3?-(he-5)*.09:0)+(r()-.5)*.4))),
+    eng=dims.reduce((a,x)=>a+x,0)/dims.length,prom=Math.min(.6,Math.max(.1,(eng-2.6)*.35+r()*.05)),det=Math.min(.6,Math.max(.08,(3.9-eng)*.3+r()*.05)),
+    burn=Math.min(.45,Math.max(.04,.05+(he-3)*.028+(3.6-eng)*.08+(r()-.5)*.03));
+    return{he,ab:p.ab+(he-p.he)*.25+(r()-.5)*.5,dims,eng,enps:Math.round((prom-det)*100),part:.62+r()*.25,burn}}));
+  const st={d:'',q:3};
+  const agg=(ds,q)=>{const n=ds.length,a=k=>ds.reduce((s,d)=>s+data[d][q][k],0)/n;return{enps:a('enps'),eng:a('eng'),part:a('part'),burn:a('burn'),he:a('he'),ab:a('ab'),dims:DIM.map((_,k)=>ds.reduce((s,d)=>s+data[d][q].dims[k],0)/n)}};
+  return{render(){const ds=st.d===''?[0,1,2,3,4]:[+st.d],t=agg(ds,st.q),pv=st.q?agg(ds,st.q-1):t,dl=t.enps-pv.enps;
+    const ser=Q.map((_,q)=>agg(ds,q).enps);
+    return`<div class="dbar">`+sel('c_d',T('Dirección','Division'),[['',T('Todas','All')],...DIRS.map((x,i)=>[i,x])],st.d)+sel('c_q',T('Encuesta','Survey'),Q.map((x,i)=>[i,x]),st.q)+`</div>`+
+    kpis([[(t.enps>0?'+':'')+fmt(t.enps),T('eNPS','eNPS'),t.enps>=10?'up':'dn'],[fmt(t.eng,2),T('índice de clima (1 a 5)','engagement index (1 to 5)')],[pct(t.part,0),T('participación en la encuesta','survey response rate')],[pct(t.burn),T('personas con riesgo alto de burnout','people at high burnout risk'),t.burn>.15?'dn':'up']])+
+    `<div class="dgrid">`+panel(T('eNPS por dirección','eNPS by division'),`<div class="hb">${DIRS.map((x,d)=>{const v=data[d][st.q].enps;return`<div class="hr"><span>${e(L(x))}</span><div class="hbar ctr"><i style="${v>=0?'left:50%':'right:50%'};width:${Math.min(50,Math.abs(v)*.9).toFixed(1)}%;background:var(--${v>=0?'cy':'co'})"></i></div><b>${v>0?'+':''}${fmt(v)}</b></div>`}).join('')}</div>`+note(T('eNPS = % promotores menos % detractores. Va de −100 a +100.','eNPS = % promoters minus % detractors. Ranges from −100 to +100.')))+
+    panel(T('Dimensiones del clima (1 a 5)','Engagement drivers (1 to 5)'),hbars(DIM.map((x,k)=>[x,t.dims[k],t.dims[k]<3?'co':'']),5,v=>fmt(v,1))+note(T('En naranja, dimensiones por debajo de 3.','Orange: drivers below 3.')))+`</div>`+
+    `<div class="dgrid">`+panel(T('Evolución del eNPS','eNPS trend'),`<div class="hb">${ser.map((v,q)=>`<div class="hr"><span>${e(Q[q])}</span><div class="hbar ctr"><i style="${v>=0?'left:50%':'right:50%'};width:${Math.min(50,Math.abs(v)*.9).toFixed(1)}%;background:var(--${q===st.q?'cy':'bl'})"></i></div><b>${v>0?'+':''}${fmt(v)}</b></div>`).join('')}</div>`+note(T(`${dl>=0?'+':''}${fmt(dl)} puntos vs. la encuesta anterior. Resaltada, la encuesta elegida.`,`${dl>=0?'+':''}${fmt(dl)} points vs. the previous survey. Highlighted: the selected survey.`)))+
+    panel(T('Burnout vs. horas extra y ausentismo','Burnout vs. overtime and absenteeism'),table([T('Dirección','Division'),T('Horas extra/sem.','Overtime/wk'),T('Ausentismo','Absenteeism'),T('Riesgo burnout','Burnout risk')],DIRS.map((x,d)=>{const z=data[d][st.q];return[e(L(x)),fmt(z.he,1),fmt(z.ab,1)+'%',[pct(z.burn),z.burn>.15?'n':'p']]}),'mt')+note(T('Donde suben las horas extra suben también el ausentismo y el riesgo de burnout: es la señal para hablar con esos equipos.','Where overtime rises, absenteeism and burnout risk rise too: that is the signal to talk with those teams.')))+`</div>`+
+    note(T('Datos ficticios. En una encuesta real las respuestas son anónimas y se reportan solo grupos de 5 personas o más.','Fictional data. In a real survey answers are anonymous and only groups of 5 or more people are reported.'));
+  },bind(v,re){v.querySelector('#c_d').onchange=ev=>{st.d=ev.target.value;re()};v.querySelector('#c_q').onchange=ev=>{st.q=+ev.target.value;re()}}}})();
+
+const DEMOS={perfil:P360,rv:RV,dotacion:GD,presencialidad:PR,auditoria:AU,geo:GE,pipeline:PI,riesgo:RK,clima:CL};
+const TITLES={perfil:T('Perfil 360°','360° Profile'),rv:T('Retiro Voluntario','Voluntary Retirement'),dotacion:T('Gestión de dotación','Headcount management'),presencialidad:T('Presencialidad','On-site planning'),auditoria:T('Auditoría de datos','Data audit'),geo:T('Normalización geográfica','Geo standardization'),pipeline:T('SAP → Snowflake','SAP → Snowflake'),riesgo:T('Rotación y riesgo','Turnover and risk'),clima:T('Clima y bienestar','Engagement and wellbeing')};
 let cur='riesgo';
 const tabsEl=document.getElementById('dtabs'),view=document.getElementById('dview');
 const draw=()=>{const d=DEMOS[cur];view.innerHTML=d.render();d.bind(view,draw)};
