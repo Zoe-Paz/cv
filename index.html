@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-mode="dark">
+<html lang="es" data-mode="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,25 +10,28 @@
 <title>Zoé Paz CV web</title>
 <script>try{const m=localStorage.getItem('mode'),l=localStorage.getItem('lang');if(m)document.documentElement.dataset.mode=m;if(l)document.documentElement.lang=l;else if(!/^es/i.test(navigator.language||'es'))document.documentElement.lang='en'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,500;0,700;0,800;1,700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b1433;--bg2:#111c44;--line:#24326a;--ink:#eef1fb;--mute:#a9b3d6;--cy:#4fc1c6;--co:#ff6b4a;--bl:#3b4fd8;--on:#0b1433;--sel:#0f2a4a}
-:root[data-mode=light]{color-scheme:light;--bg:#ffffff;--bg2:#eef3fb;--line:#d3dbee;--ink:#0b1433;--mute:#4a5578;--cy:#137f86;--co:#d9472a;--bl:#3b4fd8;--on:#ffffff;--sel:#dff2f3}
+:root{color-scheme:dark;--bg:#141a17;--bg2:#1a221e;--line:#2c3630;--ink:#ece8df;--mute:#a3aca3;--cy:#7fd0a8;--co:#f08a6c;--bl:#5d6e63;--on:#0f1512;--sel:#1f2d26}
+:root[data-mode=light]{color-scheme:light;--bg:#f7f3ec;--bg2:#efe8db;--line:#ddd5c6;--ink:#1e2420;--mute:#5f675f;--cy:#1f6b4e;--co:#b5462b;--bl:#b9b2a3;--on:#ffffff;--sel:#e3ebe2}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tick div{animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;transition:background .2s,color .2s}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;transition:background .2s,color .2s}
 a{color:inherit}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
-h2{font-size:clamp(30px,4.4vw,46px);font-weight:800;margin-bottom:28px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:700;margin-bottom:28px;letter-spacing:-.01em}
+h2::before{content:"";display:block;width:40px;height:3px;background:var(--cy);margin-bottom:16px}
+h3{font-family:"IBM Plex Sans",system-ui,sans-serif!important;font-weight:600}
+nav b{font-family:Fraunces,Georgia,serif!important}
 .band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
 .alt{background:var(--bg2)}
 .in{max-width:1240px;margin:0 auto}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;background:var(--cy);color:var(--on);padding:8px 12px;z-index:9}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .in{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:none}
-nav b{font-family:"Red Hat Display";font-size:19px;margin-right:auto;white-space:nowrap}
-nav b span{color:var(--cy)}
+nav b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:19px;margin-right:auto;white-space:nowrap}
+nav b span{color:var(--cy);font-style:italic}
 nav .links{display:flex;gap:18px;overflow-x:auto}
 nav .links a{text-decoration:none;color:var(--mute);font-weight:500;white-space:nowrap;padding:10px 0}
 nav .links a:hover{color:var(--ink)}
@@ -36,19 +39,22 @@ nav .links a:hover{color:var(--ink)}
 .tg{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;display:inline-grid;place-items:center;padding:0 12px}
 .tg svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :root[data-mode=dark] .sun,:root[data-mode=light] .moon{display:none}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;border:1.5px solid var(--cy);color:var(--cy);background:none;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
-.btn.f{background:var(--cy);color:var(--on)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:4px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:none;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.f{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:560px){nav .btn{display:none}}
 .btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--co);outline-offset:3px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
 .role{color:var(--cy);font-weight:600;margin:0 0 16px}
-h1{font-size:clamp(40px,6vw,68px);font-weight:800}
-h1 i{font-weight:700;color:var(--cy)}
+h1{font-size:clamp(40px,5.8vw,64px);font-weight:700;letter-spacing:-.015em}
+h1 u{text-decoration:underline;text-decoration-color:var(--cy);text-decoration-thickness:.12em;text-underline-offset:.12em}
 .lead{font-size:18px;color:var(--mute);max-width:56ch;margin:22px 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.flow{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px}
+.plot{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:clamp(16px,2.4vw,28px)}
+.plot p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+#hc{display:block;width:100%;height:clamp(260px,32vw,380px)}
+.hl{margin:18px 0 0;color:var(--mute);font-size:15px}.hl a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--cy)}
 .flow p.h{margin:0 0 14px;color:var(--mute);font-size:14px}
 .nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative}
 .nodes:before{content:"";position:absolute;left:8%;right:8%;top:38px;height:2px;background:linear-gradient(90deg,var(--bl),var(--cy))}
@@ -59,20 +65,20 @@ h1 i{font-weight:700;color:var(--cy)}
 .node[aria-pressed=true] span.d{border-color:var(--cy);background:var(--sel);box-shadow:0 0 0 6px color-mix(in srgb,var(--cy) 15%,transparent)}
 .node[aria-pressed=true] svg{stroke:var(--cy)}
 .node[aria-pressed=true] small{color:var(--ink)}
-.detail{margin-top:18px;padding:18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);min-height:120px}
+.detail{margin-top:18px;padding:18px;border-radius:4px;background:var(--bg);border:1px solid var(--line);min-height:120px}
 .detail h3{font-size:20px;margin-bottom:6px}
 .detail p{margin:0;color:var(--mute)}
 .about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
 @media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
 .about p{font-size:17px;max-width:62ch;margin:0 0 16px}
-.avail{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:8px;max-width:62ch}
-.avail i{width:10px;height:10px;border-radius:50%;background:var(--cy);flex:none;box-shadow:0 0 0 5px color-mix(in srgb,var(--cy) 20%,transparent)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;align-self:start}
+.avail{display:block;border-left:4px solid var(--cy);padding:4px 0 4px 14px;margin-top:20px;max-width:62ch;font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;align-self:start}
 .stats div{background:var(--bg);padding:24px 18px;overflow:hidden}
-.stats b{display:block;font-family:"Red Hat Display";font-size:clamp(30px,3.4vw,44px);white-space:nowrap;font-weight:800;line-height:1;color:var(--cy)}
-.stats div:nth-child(2) b{color:var(--co)}
+.stats b{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(30px,3.4vw,44px);white-space:nowrap;font-weight:800;line-height:1;color:var(--cy)}
+.stats div:nth-child(n+2) b{color:var(--ink)}
 .stats span{color:var(--mute);font-size:14px}
-.tick{background:var(--cy);color:var(--on);overflow:hidden;padding:14px 0;font-family:"Red Hat Display";font-weight:700;font-size:20px}
+.tick{background:var(--cy);color:var(--on);overflow:hidden;padding:14px 0;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:700;font-size:20px}
 .tick div{display:flex;gap:36px;width:max-content;animation:run 40s linear infinite}
 .tick span{white-space:nowrap}
 .tick span:after{content:"•";margin-left:36px;opacity:.5}
@@ -88,11 +94,12 @@ h1 i{font-weight:700;color:var(--cy)}
 .job li{margin-bottom:6px;max-width:70ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg2)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-weight:600;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.tabs button{min-height:44px;padding:0 2px;border-radius:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--mute);font:inherit;font-weight:600;cursor:pointer}
+.tabs button small{margin-left:5px;font-weight:500;color:var(--mute)}
+.tabs button[aria-pressed=true]{color:var(--cy);border-bottom-color:var(--cy)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--cy);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .card .k{font-size:13px;color:var(--cy);font-weight:600}
 .card h3{font-size:21px}
 .card p{margin:0;color:var(--mute);flex:1}
@@ -100,16 +107,16 @@ h1 i{font-weight:700;color:var(--cy)}
 .demo .note{color:var(--mute);font-size:14px;margin:-16px 0 22px}
 .dbar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
 .dbar label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
-.dbar select,.dbar input{min-height:44px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.dbar select,.dbar input{min-height:44px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:0 12px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 @media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
-.kpi b{display:block;font-family:"Red Hat Display";font-size:clamp(26px,3vw,36px);line-height:1.1}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:16px}
+.kpi b{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.8vw,34px);line-height:1.1}
 .kpi span{color:var(--mute);font-size:13px}
 .kpi.up b{color:var(--cy)}.kpi.dn b{color:var(--co)}
 .dgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
 @media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:18px}
 .panel h3{font-size:18px;margin-bottom:12px}
 .cols{display:flex;align-items:flex-end;gap:3px;height:180px;border-bottom:1px solid var(--line)}
 .cols i{flex:1;background:var(--bl);border-radius:4px 4px 0 0}
@@ -126,12 +133,12 @@ table.m td.p{color:var(--cy)}table.m td.n{color:var(--co)}
 .res button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;padding:10px 4px;cursor:pointer;min-height:44px}
 .res button small{display:block;color:var(--mute);font-size:13px}
 .res button[aria-pressed=true]{background:var(--bg)}
-.ficha{margin-top:14px;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.ficha{margin-top:14px;padding:14px;border-radius:4px;background:var(--bg);border:1px solid var(--line)}
 .ficha dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0 0;font-size:14px}
 .ficha dt{color:var(--mute)}.ficha dd{margin:0}
 .btn.sm{min-height:44px;padding:0 16px;font-size:15px;align-self:flex-start;margin-top:4px}
 #dtabs{margin-bottom:18px}
-.tabs.sm{margin-bottom:16px}.tabs.sm button{min-height:40px;padding:0 14px;font-size:14px}
+.tabs.sm{margin-bottom:16px}.tabs.sm button{min-height:40px;font-size:14px}
 p.dn{color:var(--mute);font-size:13px;margin:10px 0 0}
 .mu{color:var(--mute)}
 table.mt{margin-top:2px}
@@ -148,7 +155,7 @@ table.mt{margin-top:2px}
 .wcol i{width:100%;background:var(--bl);border-radius:6px 6px 0 0}
 .wcol s{position:absolute;left:-4px;right:-4px;height:0;border-top:2px dashed var(--co)}
 .pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin:14px 0 16px}
-.pipe div{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--cy);border-radius:12px;padding:12px}
+.pipe div{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--cy);border-radius:4px;padding:12px}
 .pipe div.warn{border-left-color:var(--co)}
 .pipe b{display:block}.pipe span{color:var(--mute);font-size:13px}
 .ol{margin:0;padding-left:20px;color:var(--mute);font-size:14px}.ol li{margin-bottom:8px}
@@ -166,19 +173,19 @@ table.mt{margin-top:2px}
 .chk input{width:20px;height:20px;accent-color:var(--cy)}
 .gauge{height:14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
 .gauge i{display:block;height:100%}
-.big{font-family:"Red Hat Display";font-size:34px;font-weight:700;margin:10px 0 0}.big span{font:400 14px "Red Hat Text";color:var(--mute)}
+.big{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:34px;font-weight:700;margin:10px 0 0}.big span{font:400 14px "IBM Plex Sans";color:var(--mute)}
 #dview>.dgrid+.dgrid,#dview>.kpis+.panel,#dview>.panel+.panel,#dview>.dgrid+.panel,#dview>.panel+.dgrid{margin-top:16px}
 #dview .dgrid>.panel{align-self:stretch}
 .stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
 .col{border-top:3px solid var(--cy);padding-top:16px}
-.col:nth-child(2){border-color:var(--co)}.col:nth-child(3){border-color:var(--bl)}.col:nth-child(4){border-color:var(--ink)}
+.col:nth-child(n+2){border-color:var(--line)}
 .col h3{font-size:19px;margin-bottom:12px}
 .col ul{list-style:none;margin:0;padding:0}
 .col li{padding:7px 0;border-bottom:1px solid var(--line);color:var(--mute)}
 .col li strong{color:var(--ink);font-weight:600}
 .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.edu div{padding:20px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
-.edu b{display:block;font-family:"Red Hat Display";font-size:19px;line-height:1.2;margin-bottom:6px}
+.edu div{padding:20px;border-radius:6px;background:var(--bg2);border:1px solid var(--line)}
+.edu b{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:19px;line-height:1.2;margin-bottom:6px}
 .edu span{color:var(--mute);font-size:15px}
 .langs{display:flex;flex-direction:column;gap:12px;margin-top:28px;max-width:620px}
 .lg{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;gap:12px;align-items:center;font-size:15px}
@@ -189,20 +196,20 @@ table.mt{margin-top:2px}
 .contact h2{font-size:clamp(36px,6vw,64px);margin-bottom:14px}
 .contact p{font-size:18px;max-width:56ch;margin:0 0 24px}
 .contact .btn{border-color:var(--on);color:var(--on)}
-.contact .btn.f{background:var(--on);color:var(--cy)}
+.contact .btn.f{background:var(--on);color:var(--cy);border-color:var(--on)}
 .contact .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.contact .mail{font-family:"Red Hat Display";font-weight:700;font-size:clamp(20px,3vw,28px);overflow-wrap:anywhere}
+.contact .mail{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:700;font-size:clamp(20px,3vw,28px);overflow-wrap:anywhere}
 #ok{font-weight:600;min-height:1.6em;margin-top:10px}
 footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
 </head>
 <body>
-<a class="skip" href="#sobre-mi" data-t="skip"></a>
+<a class="skip" href="#demo" data-t="skip"></a>
 
 <nav><div class="in">
-  <b>Zoé Paz<span>.</span></b>
+  <b>Zoé <span>Paz</span></b>
   <div class="links">
-    <a href="#sobre-mi" data-t="nAbout"></a><a href="#experiencia" data-t="nExp"></a><a href="#proyectos" data-t="nProj"></a><a href="#demo">Demo</a><a href="#stack">Stack</a><a href="#formacion" data-t="nEdu"></a>
+    <a href="#demo" data-t="nDemo"></a><a href="#proyectos" data-t="nProj"></a><a href="#experiencia" data-t="nExp"></a><a href="#sobre-mi" data-t="nAbout"></a><a href="#stack">Stack</a><a href="#formacion" data-t="nEdu"></a>
   </div>
   <button class="tg" id="lang" type="button"></button>
   <button class="tg" id="mode" type="button"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button>
@@ -215,24 +222,41 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
     <h1 data-t="h1" data-html="1"></h1>
     <p class="lead" data-t="lead"></p>
     <div class="cta">
-      <a class="btn f dl" href="CV_ZoePaz_ES.pdf" download><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span data-t="dl"></span></a>
-      <a class="btn" href="#contacto" data-t="write"></a>
-      <a class="btn" href="https://www.linkedin.com/in/zoe-paz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn f" href="#demo" data-t="seeDemo"></a>
+      <a class="btn dl" href="CV_ZoePaz_ES.pdf" download><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span data-t="dlS"></span></a>
     </div>
+    <p class="hl"><a href="https://www.linkedin.com/in/zoe-paz" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Zoe-Paz" target="_blank" rel="noopener noreferrer">GitHub</a> · <span id="mail2"></span></p>
   </div>
-  <div class="flow" id="flow">
-    <p class="h" data-t="flowHint"></p>
-    <div class="nodes" id="nodes"></div>
-    <div class="detail" id="detail" aria-live="polite"></div>
-  </div>
+  <figure class="plot" style="margin:0">
+    <p data-t="plotCap"></p>
+    <svg id="hc" role="img"></svg>
+  </figure>
 </div></header>
+
+<section class="band demo" id="demo"><div class="in">
+  <h2 data-t="demoT"></h2>
+  <p class="note" data-t="demoN"></p>
+  <div class="tabs" id="dtabs" role="toolbar"></div>
+  <div id="dview" aria-live="polite"></div>
+</div></section>
+
+<section class="band alt" id="proyectos"><div class="in">
+  <h2 data-t="projT"></h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="experiencia"><div class="in">
+  <h2 data-t="nExp"></h2>
+  <div id="jobs"></div>
+</div></section>
 
 <section class="band alt" id="sobre-mi"><div class="in about">
   <div>
     <h2 data-t="nAbout"></h2>
     <p data-t="ab1"></p>
     <p data-t="ab2"></p>
-    <div class="avail"><i></i><span data-t="avail"></span></div>
+    <div class="avail" data-t="avail"></div>
   </div>
   <div class="stats">
     <div><b>+4</b><span data-t="s1"></span></div>
@@ -242,32 +266,12 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
   </div>
 </div></section>
 
-<div class="tick" aria-hidden="true"><div id="tick"></div></div>
-
-<section class="band" id="experiencia"><div class="in">
-  <h2 data-t="nExp"></h2>
-  <div id="jobs"></div>
-</div></section>
-
-<section class="band alt" id="proyectos"><div class="in">
-  <h2 data-t="projT"></h2>
-  <div class="tabs" id="tabs"></div>
-  <div class="cards" id="cards"></div>
-</div></section>
-
-<section class="band demo" id="demo"><div class="in">
-  <h2 data-t="demoT"></h2>
-  <p class="note" data-t="demoN"></p>
-  <div class="tabs" id="dtabs" role="toolbar"></div>
-  <div id="dview" aria-live="polite"></div>
-</div></section>
-
-<section class="band alt" id="stack"><div class="in">
+<section class="band" id="stack"><div class="in">
   <h2>Stack</h2>
   <div class="stack" id="cols"></div>
 </div></section>
 
-<section class="band" id="formacion"><div class="in">
+<section class="band alt" id="formacion"><div class="in">
   <h2 data-t="nEdu"></h2>
   <div class="edu" id="edu"></div>
   <div class="langs" id="langs"></div>
@@ -295,25 +299,25 @@ const root=document.documentElement,$=i=>document.getElementById(i);
 let lang=root.lang==='en'?'en':'es';
 const L=o=>o&&typeof o==='object'?o[lang]:o;
 const mail=["hola.zoepaz","gmail.com"].join("@");
-$("mail").textContent=mail;
+$("mail").textContent=mail;$("mail2").textContent=mail;
 
 const T={
 skip:{es:'Saltar al contenido',en:'Skip to content'},
-nAbout:{es:'Sobre mí',en:'About'},nExp:{es:'Experiencia',en:'Experience'},nProj:{es:'Proyectos',en:'Projects'},nEdu:{es:'Formación',en:'Education'},nContact:{es:'Contacto',en:'Contact'},
+nDemo:{es:'Tableros',en:'Dashboards'},nAbout:{es:'Perfil',en:'Profile'},nExp:{es:'Trayectoria',en:'Career'},nProj:{es:'Proyectos',en:'Projects'},nEdu:{es:'Formación',en:'Education'},nContact:{es:'Contacto',en:'Contact'},
 role:{es:'Analista de Datos & BI · People Analytics · Olivos, Buenos Aires',en:'Data & BI Analyst · People Analytics · Olivos, Buenos Aires'},
-h1:{es:'Convierto datos dispersos en <i>decisiones claras</i>.',en:'I turn scattered data into <i>clear decisions</i>.'},
-lead:{es:'Más de 4 años armando dashboards, modelos de datos, apps analíticas y controles de calidad con Power BI, GCP, SQL y Python, trabajando codo a codo con las áreas de negocio.',en:'4+ years building dashboards, data models, analytics apps and data quality checks with Power BI, GCP, SQL and Python, working side by side with business teams.'},
-dl:{es:'Descargar CV',en:'Download resume'},write:{es:'Escribime',en:'Get in touch'},
+h1:{es:'Hago que el número sea <u>confiable</u>.',en:'I make the numbers <u>trustworthy</u>.'},
+lead:{es:'Analista de datos y BI con foco en People Analytics. Ordeno, controlo y llevo a tableros los datos que las áreas usan para gestionar: Power BI, SQL, GCP y Python.',en:'Data and BI analyst focused on People Analytics. I clean, check and turn into dashboards the data teams use to run the business: Power BI, SQL, GCP and Python.'},
+dl:{es:'Descargar CV',en:'Download resume'},dlS:{es:'CV en PDF',en:'Resume (PDF)'},seeDemo:{es:'Ver tableros',en:'See dashboards'},plotCap:{es:'Control de calidad: % de registros con error por carga · datos ficticios',en:'Quality control: % of records with errors per load · fictional data'},write:{es:'Escribime',en:'Get in touch'},
 flowHint:{es:'Así trabajo un dato, de la fuente a la decisión. Tocá cada paso.',en:'How I work with data, from source to decision. Tap each step.'},
 ab1:{es:'Soy analista de datos y BI. Me gusta tomar información compleja, ordenarla y devolverla como indicadores que la gente usa de verdad para gestionar.',en:'I am a data and BI analyst. I like taking complex information, organizing it and turning it into metrics people actually use to manage.'},
-ab2:{es:'Fui referente de datos para distintas áreas de negocio: llevé dashboards de punta a punta, automaticé procesos y cuidé la calidad de datos sensibles. Hoy trabajo en People Analytics sobre GCP, BigQuery y Looker, y desarrollo herramientas web para directores y gerentes. También fundé Insight & Control, mi consultora de datos y analytics.',en:'I have been the data point of contact for several business areas: I led dashboards end to end, automated processes and safeguarded the quality of sensitive data. Today I work in People Analytics on GCP, BigQuery and Looker, and I build web tools for directors and managers. I also founded Insight & Control, my data and analytics consultancy.'},
-avail:{es:'Disponible para roles Senior de Data, BI, Reporting, Data Quality y People Analytics, y para liderar o coordinar equipos. Remoto, híbrido o presencial.',en:'Open to Senior roles in Data, BI, Reporting, Data Quality and People Analytics, and to leading or coordinating teams. Remote, hybrid or on-site.'},
+ab2:{es:'Fui referente de datos para distintas áreas de negocio: llevé dashboards de punta a punta, automaticé procesos y cuidé la calidad de datos sensibles. En People Analytics trabajé sobre GCP, BigQuery y Looker, y desarrollé herramientas web para directores y gerentes. También fundé Insight & Control, mi consultora de datos y analytics.',en:'I have been the data point of contact for several business areas: I led dashboards end to end, automated processes and safeguarded the quality of sensitive data. In People Analytics I worked on GCP, BigQuery and Looker, and built web tools for directors and managers. I also founded Insight & Control, my data and analytics consultancy.'},
+avail:{es:'Busco roles Senior o Lead en Data, BI, Reporting, Data Quality y People Analytics. Remoto, híbrido o presencial.',en:'Looking for Senior or Lead roles in Data, BI, Reporting, Data Quality and People Analytics. Remote, hybrid or on-site.'},
 s1:{es:'años en análisis de datos',en:'years in data analysis'},s2:{es:'personas cubiertas por un tablero de gestión que desarrollé',en:'people covered by a management dashboard I built'},s3:{es:'certificación Microsoft Power BI',en:'Microsoft Power BI certification'},s4:{es:'inglés avanzado',en:'advanced English'},
 projT:{es:'Proyectos destacados',en:'Selected projects'},
-demoT:{es:'Demos interactivas',en:'Interactive demos'},
+demoT:{es:'Tableros en vivo',en:'Live dashboards'},
 demoN:{es:'Una demo por proyecto, armada para mostrar cómo funcionan sin exponer información de ninguna empresa. Todos los datos son ficticios o sintéticos. Tocá «Ver demo» en cada proyecto o elegí una pestaña.',en:'One demo per project, built to show how they work without exposing any company information. All data is fictional or synthetic. Tap “View demo” on any project or pick a tab.'},
 dDir:{es:'Dirección',en:'Division'},dMonth:{es:'Mes',en:'Month'},dEvo:{es:'Evolución de dotación',en:'Headcount trend'},dSearch:{es:'Buscar un perfil',en:'Find a profile'},dQ:{es:'Legajo, nombre o puesto',en:'Employee ID, name or role'},dMov:{es:'Movimientos por dirección',en:'Movements by division'},
-cT:{es:'Hablemos.',en:"Let's talk."},cP:{es:'Si tenés una búsqueda de datos o un proyecto, hablemos.',en:'If you have a data role or a project in mind, let’s talk.'},
+cT:{es:'¿Buscás a alguien para tu equipo de datos?',en:'Looking for someone for your data team?'},cP:{es:'Si tenés una búsqueda Senior o Lead, o un proyecto para Insight & Control, escribime.',en:'If you have a Senior or Lead role, or a project for Insight & Control, write to me.'},
 copy:{es:'Copiar mail',en:'Copy email'}
 };
 
@@ -332,10 +336,10 @@ const steps=[
   {i:'dash',n:{es:'Decisión',en:'Decision'},t:{es:'Dashboards y decisión',en:'Dashboards and decisions'},d:{es:'Tableros en Power BI, Looker y Looker Studio, y web apps en HTML/JS publicadas en SharePoint, pensados para quien decide: gerentes, directores y Business Partners.',en:'Dashboards in Power BI, Looker and Looker Studio, and HTML/JS web apps on SharePoint, designed for decision-makers: managers, directors and Business Partners.'}}
 ];
 const tk=['Power BI','DAX','Power Query','SQL','Snowflake','BigQuery','Looker','Python','HTML/JS','Excel','Azure','GCP','Looker Studio','Tableau','Power Automate','Automation Anywhere','SAP SuccessFactors','Data Quality'];
-$('tick').innerHTML=[...tk,...tk].map(t=>`<span>${e(t)}</span>`).join('');
 
 const jobs=[
-  {w:{es:'Ago 2026 – actualidad',en:'Aug 2026 – present'},now:1,r:{es:'Sr. Analista de Datos · People Analytics',en:'Sr. Data Analyst · People Analytics'},o:{es:'Telecom Argentina · Control de Gestión y Dotación',en:'Telecom Argentina · Management Control and Headcount'},b:[
+  {w:{es:'Feb 2026 – actualidad',en:'Feb 2026 – present'},now:1,r:{es:'Fundadora',en:'Founder'},o:{es:'Insight & Control · consultoría de datos y analytics',en:'Insight & Control · data and analytics consulting'},b:[{es:'Consultora propia orientada a análisis de datos y control de gestión: dashboards, modelos de datos y automatización para empresas.',en:'My own consultancy focused on data analysis and management control: dashboards, data models and automation for businesses.'}],c:[{es:'Consultoría',en:'Consulting'},{es:'Control de gestión',en:'Management control'},'BI']},
+  {w:{es:'Ago 2026 – Dic 2026',en:'Aug 2026 – Dec 2026'},r:{es:'Sr. Analista de Datos · People Analytics',en:'Sr. Data Analyst · People Analytics'},o:{es:'Telecom Argentina · Control de Gestión y Dotación',en:'Telecom Argentina · Management Control and Headcount'},b:[
     {es:'Gobierno, normalización y QA de datos de dotación propia y de terceros sobre millones de registros, para su ingesta en BigQuery y explotación en Looker.',en:'Data governance, standardization and QA of employee and contractor headcount data across millions of records, ingested into BigQuery and served in Looker.'},
     {es:'Desarrollé una web app de Perfil 360° (HTML/JS + Python) sobre miles de perfiles de colaboradores, con historia de dotación, movimientos y matrices por dirección, gerencia y centro de costo, publicada en SharePoint.',en:'Built a 360° Profile web app (HTML/JS + Python) covering thousands of employee profiles, with headcount history, movements and matrices by division, department and cost center, published on SharePoint.'},
     {es:'Modelé esquemas de presencialidad y capacidad de edificios en Python, con presentaciones ejecutivas para dirección.',en:'Modeled on-site attendance schemes and building capacity in Python, with executive presentations for leadership.'},
@@ -349,10 +353,12 @@ const jobs=[
   {w:{es:'Nov 2022 – Dic 2023',en:'Nov 2022 – Dec 2023'},r:{es:'Analista SIG y de Datos',en:'GIS and Data Analyst'},o:{es:'Gobierno de la Ciudad de Buenos Aires',en:'Government of the City of Buenos Aires'},b:[
     {es:'Elaboré consultas SQL para mapas de calor, estadísticas y archivos KML.',en:'Wrote SQL queries for heat maps, statistics and KML files.'},
     {es:'Construí variables de segmentación y reportes semanales basados en KPIs; diseñé tablas y gráficos dinámicos en Looker Studio.',en:'Built segmentation variables and weekly KPI reports; designed pivot tables and charts in Looker Studio.'}],c:['SQL','Looker Studio','KPIs',{es:'Datos geográficos',en:'Geospatial data'}]},
-  {w:{es:'Feb 2026 – actualidad',en:'Feb 2026 – present'},now:1,r:{es:'Fundadora',en:'Founder'},o:{es:'Insight & Control · consultoría de datos y analytics',en:'Insight & Control · data and analytics consulting'},b:[{es:'Consultoría propia orientada a análisis de datos y control de gestión, que llevo en paralelo a mi rol en relación de dependencia.',en:'My own consultancy focused on data analysis and management control, run alongside my full-time role.'}],c:[{es:'Consultoría',en:'Consulting'},{es:'Control de gestión',en:'Management control'},'BI']}
 ];
-const F={apps:{es:'Apps y tableros',en:'Apps and dashboards'},plan:{es:'Modelado y planificación',en:'Modeling and planning'},dq:{es:'Calidad de datos',en:'Data quality'},pa:{es:'People Analytics y modelos',en:'People Analytics and models'}};
+const F={git:'GitHub',apps:{es:'Apps y tableros',en:'Apps and dashboards'},plan:{es:'Modelado y planificación',en:'Modeling and planning'},dq:{es:'Calidad de datos',en:'Data quality'},pa:{es:'People Analytics y modelos',en:'People Analytics and models'}};
 const prj=[
+  {f:'git',url:'https://github.com/Zoe-Paz/people-analytics-pipeline',t:'people-analytics-pipeline',d:{es:'Pipeline de People Analytics: limpieza de una exportación de RR. HH. con pandas, KPIs de dotación y rotación, gráficos y tests con pytest.',en:'People Analytics pipeline: cleaning an HR export with pandas, headcount and turnover KPIs, charts and pytest tests.'},k:'Python · pandas · pytest'},
+  {f:'git',url:'https://github.com/Zoe-Paz/ats-cv-generator',t:'ats-cv-generator',d:{es:'Generador de CVs aptos para ATS adaptados a cada aviso, en español e inglés, con chequeo de palabras clave.',en:'ATS-friendly resume generator tailored to each job post, in Spanish and English, with a keyword check.'},k:'Python · reportlab · pytest'},
+  {f:'git',url:'https://github.com/Zoe-Paz/job-search-agent',t:'job-search-agent',d:{es:'Prompt y plantillas para usar la IA como agente de búsqueda laboral, con reglas claras de seguridad.',en:'Prompt and templates to use AI as a job-search agent, with clear safety rules.'},k:'Prompt engineering · Google Sheets'},
   {demo:'perfil',f:'apps',t:{es:'Web app Perfil 360° de People Analytics',en:'People Analytics 360° Profile web app'},d:{es:'Búsqueda por legajo, ID o puesto sobre miles de perfiles unificados, ficha 360°, serie mensual de dotación 2024–2026, movimientos y matrices por dirección, gerencia y centro de costo. Se actualiza sola en SharePoint.',en:'Search by employee ID or role across thousands of unified profiles, 360° profile card, monthly headcount series 2024–2026, movements and matrices by division, department and cost center. Auto-updates on SharePoint.'},k:'HTML/JS · Python · SharePoint'},
   {demo:'rv',f:'apps',t:{es:'Tablero de Retiro Voluntario',en:'Voluntary Retirement dashboard'},d:{es:'Convocados, postulados y aceptados por dirección, tasas de adhesión, costo del plan y repago persona a persona.',en:'Invited, applied and accepted by division, uptake rates, program cost and per-person payback.'},k:'HTML/JS · Excel'},
   {demo:'dotacion',f:'apps',t:{es:'Tablero de gestión de dotación',en:'Headcount management dashboard'},d:{es:'Productividad, ausentismo, juicios laborales y disponibilidad de PRV para gerentes y directores, sobre una dotación de aprox. 10.000 personas. Adoptado como herramienta transversal.',en:'Productivity, absenteeism, labor claims and PRV availability for managers and directors, over a headcount of about 10,000 people. Adopted as a cross-functional tool.'},k:'Power BI · DAX · RLS'},
@@ -374,29 +380,47 @@ const edu=[[{es:'Certificación PL-300',en:'PL-300 Certification'},'Microsoft Po
 const langs=[[{es:'Español',en:'Spanish'},100,{es:'Nativo',en:'Native'}],[{es:'Inglés',en:'English'},85,'C1'],[{es:'Portugués',en:'Portuguese'},18,'A1'],[{es:'Latín',en:'Latin'},18,'A1']];
 
 /* render all text */
-const nodes=$('nodes'),det=$('detail'),tabs=$('tabs'),cards=$('cards');
-let step=4,filt='all';
-const pickStep=k=>{step=k;nodes.querySelectorAll('.node').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));const s=steps[k];det.innerHTML=`<h3>${e(L(s.t||s.n))}</h3><p>${e(L(s.d))}</p>`};
+const tabs=$('tabs'),cards=$('cards'),hcSvg=$('hc');
+let filt='all';
+const qc=(()=>{let sd=11;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;const v=Array.from({length:26},(_,i)=>1.6+(rr()-.5)*1.1+Math.sin(i/3)*.15);v[9]=3.4;v[19]=3.1;v[22]=0.35;return v})();
+const drawHero=()=>{
+  const W=hcSvg.clientWidth||600,H=hcSvg.clientHeight||320,pl=40,pr=18,pt=34,pb=30,n=qc.length;
+  const mean=qc.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(qc.reduce((a,b)=>a+(b-mean)**2,0)/n),ucl=mean+1.6*sd,lcl=Math.max(0,mean-1.6*sd);
+  const mx=4,x=i=>pl+(W-pl-pr)*i/(n-1),y=v=>pt+(H-pt-pb)*(1-v/mx);
+  const grid=[0,1,2,3,4].map(v=>`<text x="${pl-10}" y="${y(v)+4}" text-anchor="end" font-size="12" font-family="IBM Plex Mono,monospace" fill="var(--mute)">${v}%</text>`).join('');
+  const band=`<rect x="${pl}" y="${y(ucl)}" width="${W-pl-pr}" height="${y(lcl)-y(ucl)}" fill="var(--cy)" opacity=".08"/>`;
+  const lim=(v,t,dn)=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--cy)" stroke-dasharray="5 5" stroke-width="1.5"/><text x="${pl+6}" y="${dn?y(v)+15:y(v)-6}" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--cy)">${t}</text>`;
+  const path=qc.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+  const out=i=>qc[i]>ucl||qc[i]<lcl;
+  const pts=qc.map((v,i)=>out(i)?`<circle cx="${x(i)}" cy="${y(v)}" r="7" fill="var(--bg)" stroke="var(--co)" stroke-width="3"/>`:`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--ink)"/>`).join('');
+  const lab=W<440?L({es:'Fuera de control',en:'Out of control'}):L({es:'Fuera de control: lo encuentro antes que llegue al tablero',en:'Out of control: I catch it before it reaches the dashboard'});
+  const fx=x(9),fy=y(qc[9]),tx=Math.min(Math.max(pl,fx-30),W-pr-Math.min(W-pl-pr-10,lab.length*7+20));
+  hcSvg.innerHTML=grid+band+lim(ucl,L({es:'límite sup.',en:'upper limit'}))+lim(lcl,L({es:'límite inf.',en:'lower limit'}),1)+
+    `<line x1="${pl}" x2="${W-pr}" y1="${y(mean)}" y2="${y(mean)}" stroke="var(--bl)" stroke-width="1.5"/>`+
+    `<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>`+pts+
+    `<line x1="${fx}" x2="${fx}" y1="${fy-9}" y2="${Math.max(4,fy-24)}" stroke="var(--co)" stroke-width="2"/>`+
+    `<text x="${tx}" y="${Math.max(14,fy-30)}" font-size="13" font-weight="600" fill="var(--co)">${e(lab)}</text>`+
+    `<text x="${pl}" y="${H-8}" font-size="12" fill="var(--mute)">${L({es:'carga 1',en:'load 1'})}</text><text x="${W-pr}" y="${H-8}" text-anchor="end" font-size="12" fill="var(--mute)">${L({es:'carga',en:'load'})} ${n}</text>`;
+  hcSvg.setAttribute('aria-label',L({es:'Gráfico de control: porcentaje de registros con error en 26 cargas, con límites de control y tres cargas fuera de control marcadas',en:'Control chart: share of records with errors across 26 loads, with control limits and three out-of-control loads marked'}));
+};
+try{new ResizeObserver(()=>drawHero()).observe(hcSvg)}catch(err){}
 const applyFilter=()=>{tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filt));cards.querySelectorAll('.card').forEach(c=>c.hidden=filt!=='all'&&c.dataset.f!==filt)};
 const render=()=>{
   root.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>{const v=L(T[el.dataset.t]);if(el.dataset.html)el.innerHTML=v;else el.textContent=v});
   $('lang').textContent=lang==='es'?'EN':'ES';$('lang').setAttribute('aria-label',lang==='es'?'Switch to English':'Cambiar a español');
   $('mode').setAttribute('aria-label',lang==='es'?'Cambiar modo día/noche':'Toggle light/dark mode');
-  $('flow').setAttribute('aria-label',lang==='es'?'Flujo de datos':'Data flow');
   document.querySelectorAll('a.dl').forEach(a=>a.href=lang==='es'?'CV_ZoePaz_ES.pdf':'CV_ZoePaz_EN.pdf');
-  nodes.innerHTML=steps.map((s,k)=>`<button class="node" type="button" data-k="${k}" aria-pressed="false"><span class="d">${ic[s.i]}</span><small>${e(L(s.n))}</small></button>`).join('');pickStep(step);
+  drawHero();
   $('jobs').innerHTML=jobs.map(j=>`<article class="job"><div class="when">${j.now?`<b>${lang==='es'?'Actual':'Current'}</b>`:''}${e(L(j.w))}</div><div><h3>${e(L(j.r))}</h3><div class="org">${e(L(j.o))}</div><ul>${j.b.map(x=>`<li>${e(L(x))}</li>`).join('')}</ul><div class="chips">${j.c.map(x=>`<span>${e(L(x))}</span>`).join('')}</div></div></article>`).join('');
-  tabs.innerHTML=[['all',{es:'Todos',en:'All'}],...Object.entries(F)].map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="false">${e(L(v))}</button>`).join('');
-  cards.innerHTML=prj.map(p=>`<article class="card" data-f="${p.f}"><span class="k">${e(L(F[p.f]))}</span><h3>${e(L(p.t))}</h3><p>${e(L(p.d))}</p><div class="chips"><span>${e(L(p.k))}</span></div><button class="btn sm" type="button" data-demo="${p.demo}">${lang==='es'?'Ver demo':'View demo'} →</button></article>`).join('');applyFilter();
+  tabs.innerHTML=[['all',{es:'Todos',en:'All'}],...Object.entries(F)].map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="false">${e(L(v))}<small>${k==='all'?prj.length:prj.filter(p=>p.f===k).length}</small></button>`).join('');
+  cards.innerHTML=prj.map(p=>`<article class="card" data-f="${p.f}"><span class="k">${e(L(F[p.f]))}</span><h3>${e(L(p.t))}</h3><p>${e(L(p.d))}</p><div class="chips"><span>${e(L(p.k))}</span></div>${p.url?`<a class="btn sm" href="${p.url}" target="_blank" rel="noopener noreferrer">${lang==='es'?'Ver en GitHub':'View on GitHub'} →</a>`:`<button class="btn sm" type="button" data-demo="${p.demo}">${lang==='es'?'Ver demo':'View demo'} →</button>`}</article>`).join('');applyFilter();
   $('cols').innerHTML=cols.map(c=>`<div class="col"><h3>${e(L(c.h))}</h3><ul>${c.l.map(([a,b])=>`<li><strong>${e(L(a))}</strong>${L(b)?' · '+e(L(b)):''}</li>`).join('')}</ul></div>`).join('');
   $('edu').innerHTML=edu.map(([a,b])=>`<div><b>${e(L(a))}</b><span>${e(L(b))}</span></div>`).join('');
   $('langs').innerHTML=langs.map(([a,w,b])=>`<div class="lg"><span>${e(L(a))}</span><div class="bar"><i style="width:${w}%"></i></div><span>${e(L(b))}</span></div>`).join('');
   $('ok').textContent='';
   if(window.cvDemos)window.cvDemos.render();
 };
-nodes.addEventListener('click',ev=>{const b=ev.target.closest('.node');if(b)pickStep(+b.dataset.k)});
-nodes.addEventListener('keydown',ev=>{const b=ev.target.closest('.node');if(!b)return;let k=+b.dataset.k;if(ev.key==='ArrowRight')k=Math.min(4,k+1);else if(ev.key==='ArrowLeft')k=Math.max(0,k-1);else return;pickStep(k);nodes.children[k].focus()});
 tabs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;filt=b.dataset.f;applyFilter()});
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(err){}};
 $('lang').addEventListener('click',()=>{lang=lang==='es'?'en':'es';save('lang',lang);render()});
