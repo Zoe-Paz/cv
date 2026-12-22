@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-mode="light">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,12 +8,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="format-detection" content="telephone=no, email=no">
 <title>Zoé Paz CV web</title>
-<script>try{const m=localStorage.getItem('mode'),l=localStorage.getItem('lang');if(m)document.documentElement.dataset.mode=m;if(l)document.documentElement.lang=l;else if(!/^es/i.test(navigator.language||'es'))document.documentElement.lang='en'}catch(e){}</script>
+<script>try{const l=localStorage.getItem('lang');if(l)document.documentElement.lang=l;else if(!/^es/i.test(navigator.language||'es'))document.documentElement.lang='en'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#141a17;--bg2:#1a221e;--line:#2c3630;--ink:#ece8df;--mute:#a3aca3;--cy:#7fd0a8;--co:#f08a6c;--bl:#5d6e63;--on:#0f1512;--sel:#1f2d26}
-:root[data-mode=light]{color-scheme:light;--bg:#f7f3ec;--bg2:#efe8db;--line:#ddd5c6;--ink:#1e2420;--mute:#5f675f;--cy:#1f6b4e;--co:#b5462b;--bl:#b9b2a3;--on:#ffffff;--sel:#e3ebe2}
+:root{color-scheme:light;--bg:#f7f3ec;--bg2:#efe8db;--line:#ddd5c6;--ink:#1e2420;--mute:#5f675f;--cy:#1f6b4e;--co:#b5462b;--bl:#b9b2a3;--on:#ffffff;--sel:#e3ebe2}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141a17;--bg2:#1a221e;--line:#2c3630;--ink:#ece8df;--mute:#a3aca3;--cy:#7fd0a8;--co:#f08a6c;--bl:#5d6e63;--on:#0f1512;--sel:#1f2d26}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tick div{animation:none!important}}
@@ -38,7 +38,6 @@ nav .links a:hover{color:var(--ink)}
 @media(max-width:980px){nav .links{display:none}}
 .tg{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;display:inline-grid;place-items:center;padding:0 12px}
 .tg svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-:root[data-mode=dark] .sun,:root[data-mode=light] .moon{display:none}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:4px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:none;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
 .btn.f{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -89,9 +88,16 @@ h1 u{text-decoration:underline;text-decoration-color:var(--cy);text-decoration-t
 .job .when{color:var(--mute);font-size:15px}
 .job .when b{display:block;color:var(--cy);font-weight:600}
 .job h3{font-size:24px}
+.eh{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:44px 0 0}
+#edu .job{padding:20px 0}#edu .job h3{font-size:20px}#edu .org{margin:4px 0 0}
 .job .org{color:var(--mute);margin:6px 0 12px}
 .job ul{margin:0 0 14px;padding-left:20px}
 .job li{margin-bottom:6px;max-width:70ch}
+.icl{font-size:19px;max-width:62ch;margin:-8px 0 28px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-bottom:28px}
+.svc div{border-top:3px solid var(--cy);padding-top:14px}.svc h3{font-size:18px;margin-bottom:6px}.svc p{margin:0;color:var(--mute)}
+.icf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-bottom:28px}
+.icf h3{font-size:18px;margin-bottom:8px}.icf p{margin:0;color:var(--mute);max-width:56ch}.icf ol{margin:0;padding-left:20px;color:var(--mute)}.icf li{margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg2)}
 .tabs{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
@@ -103,6 +109,7 @@ h1 u{text-decoration:underline;text-decoration-color:var(--cy);text-decoration-t
 .card .k{font-size:13px;color:var(--cy);font-weight:600}
 .card h3{font-size:21px}
 .card p{margin:0;color:var(--mute);flex:1}
+.case{margin:0;flex:1;font-size:15px}.case dt{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--cy);font-weight:600;margin-top:10px}.case dt:first-child{margin-top:0}.case dd{margin:2px 0 0;color:var(--mute)}
 .card[hidden]{display:none}
 .demo .note{color:var(--mute);font-size:14px;margin:-16px 0 22px}
 .dbar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
@@ -176,6 +183,12 @@ table.mt{margin-top:2px}
 .big{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:34px;font-weight:700;margin:10px 0 0}.big span{font:400 14px "IBM Plex Sans";color:var(--mute)}
 #dview>.dgrid+.dgrid,#dview>.kpis+.panel,#dview>.panel+.panel,#dview>.dgrid+.panel,#dview>.panel+.dgrid{margin-top:16px}
 #dview .dgrid>.panel{align-self:stretch}
+.tools{border-top:1px solid var(--line)}
+.tools div{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.tools div{grid-template-columns:minmax(0,1fr)}}
+.tools b{font-weight:600}.tools b small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.tools span{color:var(--mute)}
+.also{color:var(--mute);margin:18px 0 0}
 .stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
 .col{border-top:3px solid var(--cy);padding-top:16px}
 .col:nth-child(n+2){border-color:var(--line)}
@@ -187,7 +200,8 @@ table.mt{margin-top:2px}
 .edu div{padding:20px;border-radius:6px;background:var(--bg2);border:1px solid var(--line)}
 .edu b{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:19px;line-height:1.2;margin-bottom:6px}
 .edu span{color:var(--mute);font-size:15px}
-.langs{display:flex;flex-direction:column;gap:12px;margin-top:28px;max-width:620px}
+.langs{display:flex;flex-direction:column;gap:12px;max-width:620px}
+.lh{font-size:18px;margin:clamp(0px,6vw,74px) 0 16px}
 .lg{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;gap:12px;align-items:center;font-size:15px}
 .lg .bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
 .lg .bar i{display:block;height:100%;background:var(--cy);border-radius:9px}
@@ -209,11 +223,9 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
 <nav><div class="in">
   <b>Zoé <span>Paz</span></b>
   <div class="links">
-    <a href="#demo" data-t="nDemo"></a><a href="#proyectos" data-t="nProj"></a><a href="#experiencia" data-t="nExp"></a><a href="#sobre-mi" data-t="nAbout"></a><a href="#stack">Stack</a><a href="#formacion" data-t="nEdu"></a>
+    <a href="#demo" data-t="nDemo"></a><a href="#proyectos" data-t="nProj"></a><a href="#experiencia" data-t="nExp"></a><a href="#sobre-mi" data-t="nAbout"></a><a href="#insight">Insight &amp; Control</a><a href="#stack">Stack</a>
   </div>
   <button class="tg" id="lang" type="button"></button>
-  <button class="tg" id="mode" type="button"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button>
-  <a class="btn f" href="#contacto" data-t="nContact"></a>
 </div></nav>
 
 <header class="band"><div class="in hero">
@@ -246,35 +258,41 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
   <div class="cards" id="cards"></div>
 </div></section>
 
-<section class="band" id="experiencia"><div class="in">
-  <h2 data-t="nExp"></h2>
-  <div id="jobs"></div>
+<section class="band ic" id="insight"><div class="in">
+  <h2>Insight &amp; Control</h2>
+  <p class="icl" data-t="icL"></p>
+  <div class="svc" id="svc"></div>
+  <div class="icf">
+    <div><h3 data-t="icWho"></h3><p data-t="icWhoP"></p></div>
+    <div><h3 data-t="icHow"></h3><ol id="steps2"></ol></div>
+  </div>
+  <a class="btn f" href="#contacto" data-t="icCta"></a>
 </div></section>
 
-<section class="band alt" id="sobre-mi"><div class="in about">
+<section class="band alt" id="experiencia"><div class="in">
+  <h2 data-t="nExp"></h2>
+  <div id="jobs"></div>
+  <h3 class="eh" data-t="nEdu"></h3>
+  <div id="edu"></div>
+</div></section>
+
+<section class="band" id="sobre-mi"><div class="in about">
   <div>
     <h2 data-t="nAbout"></h2>
     <p data-t="ab1"></p>
     <p data-t="ab2"></p>
     <div class="avail" data-t="avail"></div>
   </div>
-  <div class="stats">
-    <div><b>+4</b><span data-t="s1"></span></div>
-    <div><b>~10.000</b><span data-t="s2"></span></div>
-    <div><b>PL-300</b><span data-t="s3"></span></div>
-    <div><b>C1</b><span data-t="s4"></span></div>
+  <div>
+    <h3 class="lh" data-t="langT"></h3>
+    <div class="langs" id="langs"></div>
   </div>
 </div></section>
 
-<section class="band" id="stack"><div class="in">
-  <h2>Stack</h2>
-  <div class="stack" id="cols"></div>
-</div></section>
-
-<section class="band alt" id="formacion"><div class="in">
-  <h2 data-t="nEdu"></h2>
-  <div class="edu" id="edu"></div>
-  <div class="langs" id="langs"></div>
+<section class="band alt" id="stack"><div class="in">
+  <h2 data-t="stT"></h2>
+  <div class="tools" id="cols"></div>
+  <p class="also" id="also"></p>
 </div></section>
 
 <section class="band contact" id="contacto"><div class="in">
@@ -318,7 +336,11 @@ demoT:{es:'Tableros en vivo',en:'Live dashboards'},
 demoN:{es:'Una demo por proyecto, armada para mostrar cómo funcionan sin exponer información de ninguna empresa. Todos los datos son ficticios o sintéticos. Tocá «Ver demo» en cada proyecto o elegí una pestaña.',en:'One demo per project, built to show how they work without exposing any company information. All data is fictional or synthetic. Tap “View demo” on any project or pick a tab.'},
 dDir:{es:'Dirección',en:'Division'},dMonth:{es:'Mes',en:'Month'},dEvo:{es:'Evolución de dotación',en:'Headcount trend'},dSearch:{es:'Buscar un perfil',en:'Find a profile'},dQ:{es:'Legajo, nombre o puesto',en:'Employee ID, name or role'},dMov:{es:'Movimientos por dirección',en:'Movements by division'},
 cT:{es:'¿Buscás a alguien para tu equipo de datos?',en:'Looking for someone for your data team?'},cP:{es:'Si tenés una búsqueda Senior o Lead, o un proyecto para Insight & Control, escribime.',en:'If you have a Senior or Lead role, or a project for Insight & Control, write to me.'},
-copy:{es:'Copiar mail',en:'Copy email'}
+copy:{es:'Copiar mail',en:'Copy email'},
+langT:{es:'Idiomas',en:'Languages'},stT:{es:'Herramientas y dónde las usé',en:'Tools and where I used them'},
+icL:{es:'Mi consultora de datos y analytics. Ayudo a empresas y áreas sin equipo de datos a ordenar su información y gestionar con números confiables.',en:'My data and analytics consultancy. I help companies and teams without a data team organize their information and manage with numbers they can trust.'},
+icWho:{es:'Para quién',en:'Who it is for'},icWhoP:{es:'Pymes, áreas de RR. HH., finanzas u operaciones que hoy trabajan con planillas sueltas y necesitan una vista clara de sus indicadores.',en:'SMEs and HR, finance or operations teams that work with scattered spreadsheets and need a clear view of their metrics.'},
+icHow:{es:'Cómo trabajo',en:'How I work'},icCta:{es:'Contame tu proyecto',en:'Tell me about your project'}
 };
 
 const ic={
@@ -337,6 +359,12 @@ const steps=[
 ];
 const tk=['Power BI','DAX','Power Query','SQL','Snowflake','BigQuery','Looker','Python','HTML/JS','Excel','Azure','GCP','Looker Studio','Tableau','Power Automate','Automation Anywhere','SAP SuccessFactors','Data Quality'];
 
+const svc=[
+  [{es:'Tableros de gestión',en:'Management dashboards'},{es:'Power BI o Looker con los indicadores que tu equipo usa para decidir.',en:'Power BI or Looker with the metrics your team uses to decide.'}],
+  [{es:'Calidad y auditoría de datos',en:'Data quality and audits'},{es:'Controles y conciliaciones para que el número del tablero coincida con el sistema.',en:'Checks and reconciliations so the dashboard number matches the system.'}],
+  [{es:'Automatización de reportes',en:'Report automation'},{es:'Python, SQL y Power Automate para dejar de armar el mismo reporte a mano.',en:'Python, SQL and Power Automate to stop building the same report by hand.'}],
+  [{es:'People Analytics',en:'People Analytics'},{es:'Dotación, rotación, ausentismo y clima, medidos y explicados.',en:'Headcount, turnover, absenteeism and engagement, measured and explained.'}]];
+const steps2=[{es:'Diagnóstico: qué datos hay y qué decisiones tienen que salir de ellos.',en:'Diagnosis: what data exists and which decisions it must support.'},{es:'Armado: modelo, controles de calidad y tablero.',en:'Build: data model, quality checks and dashboard.'},{es:'Entrega: documentación y traspaso para que tu equipo lo use solo.',en:'Handover: documentation and training so your team can run it.'}];
 const jobs=[
   {w:{es:'Feb 2026 – actualidad',en:'Feb 2026 – present'},now:1,r:{es:'Fundadora',en:'Founder'},o:{es:'Insight & Control · consultoría de datos y analytics',en:'Insight & Control · data and analytics consulting'},b:[{es:'Consultora propia orientada a análisis de datos y control de gestión: dashboards, modelos de datos y automatización para empresas.',en:'My own consultancy focused on data analysis and management control: dashboards, data models and automation for businesses.'}],c:[{es:'Consultoría',en:'Consulting'},{es:'Control de gestión',en:'Management control'},'BI']},
   {w:{es:'Ago 2026 – Dic 2026',en:'Aug 2026 – Dec 2026'},r:{es:'Sr. Analista de Datos · People Analytics',en:'Sr. Data Analyst · People Analytics'},o:{es:'Telecom Argentina · Control de Gestión y Dotación',en:'Telecom Argentina · Management Control and Headcount'},b:[
@@ -370,13 +398,36 @@ const prj=[
   {demo:'riesgo',f:'pa',t:{es:'Caso práctico: rotación, desempeño y riesgo de salida',en:'Practice case: turnover, performance and exit risk'},d:{es:'Rotación por antigüedad y desempeño, matriz 9-box y un modelo de regresión logística que estima la probabilidad de salida, con simulador. Datos sintéticos.',en:'Turnover by tenure and performance, a 9-box grid and a logistic regression model that estimates exit probability, with a simulator. Synthetic data.'},k:{es:'JavaScript · Regresión logística · AUC',en:'JavaScript · Logistic regression · AUC'}},
   {demo:'clima',f:'pa',t:{es:'Caso práctico: clima, eNPS y riesgo de burnout',en:'Practice case: engagement, eNPS and burnout risk'},d:{es:'Encuesta de clima por dirección: eNPS, dimensiones como carga de trabajo y liderazgo, evolución por trimestre y cruce del riesgo de burnout con horas extra y ausentismo. Datos ficticios.',en:'Engagement survey by division: eNPS, drivers such as workload and leadership, quarterly trend, and burnout risk cross-checked with overtime and absenteeism. Fictional data.'},k:{es:'JavaScript · Encuestas · KPIs',en:'JavaScript · Surveys · KPIs'}}
 ];
-const cols=[
-  {h:{es:'BI y visualización',en:'BI and visualization'},l:[['Power BI',{es:'DAX, Power Query, modelado, RLS',en:'DAX, Power Query, modeling, RLS'}],[{es:'Looker y Looker Studio',en:'Looker and Looker Studio'},'LookML'],[{es:'HTML, CSS y JavaScript',en:'HTML, CSS and JavaScript'},{es:'web apps analíticas',en:'analytics web apps'}],['Tableau',''],['Data visualization','']]},
-  {h:{es:'Datos',en:'Data'},l:[['SQL','Snowflake, BigQuery'],['Python','pandas, openpyxl, python-pptx'],[{es:'Excel avanzado',en:'Advanced Excel'},''],[{es:'Data quality, ETL, estadística',en:'Data quality, ETL, statistics'},'']]},
-  {h:{es:'Nube',en:'Cloud'},l:[['Azure',''],['GCP',''],['AWS',''],['SAP / SuccessFactors','']]},
-  {h:{es:'Automatización',en:'Automation'},l:[['Power Automate',''],['SharePoint',{es:'publicación automática',en:'automated publishing'}],['Automation Anywhere 360',''],['Alteryx','']]}
+const cases=[
+ [{es:'Las exportaciones de RR. HH. llegan con duplicados, fechas mezcladas y salarios vacíos.',en:'HR exports come with duplicates, mixed date formats and missing salaries.'},{es:'Pipeline en pandas que limpia, calcula dotación y rotación mensual y genera gráficos, con tests en pytest.',en:'A pandas pipeline that cleans the data, computes monthly headcount and turnover and builds charts, with pytest tests.'},{es:'Código abierto y reproducible con datos sintéticos.',en:'Open, reproducible code with synthetic data.'}],
+ [{es:'Adaptar el CV a cada aviso lleva tiempo y los ATS descartan formatos complejos.',en:'Tailoring a resume to each job post takes time and ATS filters reject complex layouts.'},{es:'Generador en Python que arma el CV en español o inglés desde un perfil y revisa palabras clave del aviso.',en:'A Python generator that builds the resume in Spanish or English from a profile and checks the job post keywords.'},{es:'Un CV apto para ATS por aviso, en un comando.',en:'An ATS-friendly resume per job post, in one command.'}],
+ [{es:'Buscar avisos, completar formularios y adaptar el CV consume horas por semana.',en:'Finding jobs, filling in forms and tailoring the resume takes hours every week.'},{es:'Prompt y plantillas para usar la IA como agente de búsqueda, con reglas de seguridad claras.',en:'A prompt and templates to use AI as a job-search agent, with clear safety rules.'},{es:'Una plantilla pública para que otros la usen.',en:'A public template anyone can reuse.'}],
+ [{es:'La información de cada colaborador estaba repartida en varias bases y planillas.',en:'Each employee’s information was spread across several databases and spreadsheets.'},{es:'Web app en HTML/JS y Python que unifica miles de perfiles, con ficha 360°, serie 2024–2026 y matrices por dirección, gerencia y centro de costo.',en:'An HTML/JS and Python web app that unifies thousands of profiles, with a 360° card, a 2024–2026 series and matrices by division, department and cost center.'},{es:'Consulta en segundos para directores y gerentes; se actualiza sola en SharePoint.',en:'Answers in seconds for directors and managers; it updates itself on SharePoint.'}],
+ [{es:'El seguimiento del programa de Retiro Voluntario dependía de planillas sueltas.',en:'Voluntary Retirement tracking relied on scattered spreadsheets.'},{es:'Tablero con convocados, postulados y aceptados por dirección, costo del plan y repago.',en:'A dashboard with invited, applied and accepted by division, plan cost and payback.'},{es:'Dirección ve la adhesión y el repago persona a persona.',en:'Leadership sees uptake and payback person by person.'}],
+ [{es:'Gerentes y directores no tenían una vista única de sus indicadores de gestión.',en:'Managers and directors had no single view of their management metrics.'},{es:'Tablero en Power BI con DAX y RLS: productividad, ausentismo, juicios laborales y disponibilidad de PRV.',en:'A Power BI dashboard with DAX and RLS: productivity, absenteeism, labor claims and PRV availability.'},{es:'Adoptado como herramienta transversal sobre aprox. 10.000 personas.',en:'Adopted as a cross-functional tool over about 10,000 people.'}],
+ [{es:'Había que definir puestos y días presenciales con capacidad de edificio limitada.',en:'Desks and on-site days had to be planned with limited building capacity.'},{es:'Modelo en Python con varios escenarios de asignación para una dirección completa.',en:'A Python model with several allocation scenarios for an entire division.'},{es:'Presentaciones ejecutivas para que dirección elija el esquema.',en:'Executive presentations so leadership could choose the scheme.'}],
+ [{es:'La base mensual de contratistas duplicaba headcount y tenía vacíos geográficos.',en:'The monthly contractor dataset duplicated headcount and had geographic gaps.'},{es:'QA en BigQuery y Looker: revisión de joins, nulos y homologación de variables entre tres bases.',en:'QA in BigQuery and Looker: join review, nulls and variable mapping across three databases.'},{es:'Headcount corregido y variables unificadas entre fuentes.',en:'Corrected headcount and unified variables across sources.'}],
+ [{es:'Casi una década de bases anuales con localidades escritas de mil formas.',en:'Almost a decade of yearly datasets with locations written in countless ways.'},{es:'Scripts de limpieza, tabla maestra de regiones y subregiones y reproceso de la ingesta.',en:'Cleaning scripts, a master region and sub-region table and re-ingestion.'},{es:'Regiones normalizadas de 2017 a 2026 en BigQuery.',en:'Standardized regions from 2017 to 2026 in BigQuery.'}],
+ [{es:'Los datos de RR. HH. pasaban de SAP a Snowflake con riesgo de diferencias.',en:'HR data moved from SAP to Snowflake with a risk of mismatches.'},{es:'Administración del flujo SAP → Azure → Snowflake y controles de calidad en SuccessFactors.',en:'Managed the SAP → Azure → Snowflake flow and quality checks in SuccessFactors.'},{es:'Tableros alimentados con datos conciliados.',en:'Dashboards fed with reconciled data.'}],
+ [{es:'¿Quién tiene más riesgo de irse y por qué?',en:'Who is most likely to leave, and why?'},{es:'Rotación por antigüedad y desempeño, matriz 9-box y regresión logística con simulador.',en:'Turnover by tenure and performance, a 9-box grid and logistic regression with a simulator.'},{es:'Caso práctico con datos sintéticos.',en:'Practice case with synthetic data.'}],
+ [{es:'¿Cómo está el clima y dónde hay riesgo de burnout?',en:'How is engagement, and where is burnout risk?'},{es:'eNPS, dimensiones de clima, evolución trimestral y cruce con horas extra y ausentismo.',en:'eNPS, engagement drivers, quarterly trend and a cross-check with overtime and absenteeism.'},{es:'Caso práctico con datos ficticios.',en:'Practice case with fictional data.'}]
 ];
-const edu=[[{es:'Certificación PL-300',en:'PL-300 Certification'},'Microsoft Power BI Data Analyst'],[{es:'Especialización en Análisis de Datos',en:'Data Analytics Specialization'},'Google'],[{es:'Licenciatura en Gobierno y Relaciones Internacionales',en:"Bachelor's in Government and International Relations"},'UADE']];
+const CL={es:['Problema','Qué hice','Resultado'],en:['Problem','What I did','Result']};
+const cols=[
+  ['Power BI',{es:'DAX, Power Query, RLS',en:'DAX, Power Query, RLS'},{es:'Tablero de gestión de dotación para gerentes y directores, sobre aprox. 10.000 personas.',en:'Headcount management dashboard for managers and directors, over about 10,000 people.'}],
+  ['BigQuery + Looker',{es:'SQL, LookML',en:'SQL, LookML'},{es:'Auditoría de datos de terceros y migración de reportes desde Power BI hacia GCP.',en:'Contractor data audit and report migration from Power BI to GCP.'}],
+  ['Python',{es:'pandas, openpyxl, python-pptx',en:'pandas, openpyxl, python-pptx'},{es:'Normalización geográfica 2017–2026, modelo de presencialidad y people-analytics-pipeline.',en:'Geographic standardization 2017–2026, on-site attendance model and people-analytics-pipeline.'}],
+  ['HTML, CSS y JavaScript',{es:'web apps analíticas',en:'analytics web apps'},{es:'Web app Perfil 360° y tablero de Retiro Voluntario, publicados en SharePoint.',en:'360° Profile web app and Voluntary Retirement dashboard, published on SharePoint.'}],
+  ['SAP · Azure · Snowflake',{es:'SuccessFactors, SQL',en:'SuccessFactors, SQL'},{es:'Flujo de datos de RR. HH. de SAP a Snowflake, con controles de calidad.',en:'HR data flow from SAP to Snowflake, with quality checks.'}],
+  ['Power Automate + SharePoint',{es:'automatización',en:'automation'},{es:'Actualización y publicación automática de la web app Perfil 360°.',en:'Automatic refresh and publishing of the 360° Profile web app.'}],
+  ['Looker Studio + SQL',{es:'KPIs, datos geográficos',en:'KPIs, geospatial data'},{es:'Reportes semanales, mapas de calor y archivos KML en el GCBA.',en:'Weekly reports, heat maps and KML files at the City of Buenos Aires.'}],
+  [{es:'Excel avanzado',en:'Advanced Excel'},'',{es:'Escenarios de presencialidad y seguimiento del Retiro Voluntario.',en:'On-site attendance scenarios and Voluntary Retirement tracking.'}]
+];
+const also={es:'También: Tableau, AWS, Automation Anywhere 360, Alteryx, Jira y metodologías ágiles.',en:'Also: Tableau, AWS, Automation Anywhere 360, Alteryx, Jira and Agile.'};
+const edu=[
+  [{es:'Certificación',en:'Certification'},{es:'PL-300 · Microsoft Power BI Data Analyst',en:'PL-300 · Microsoft Power BI Data Analyst'},'Microsoft'],
+  [{es:'Especialización',en:'Specialization'},{es:'Análisis de Datos',en:'Data Analytics'},'Google'],
+  [{es:'Desde 2019',en:'Since 2019'},{es:'Licenciatura en Gobierno y Relaciones Internacionales',en:"Bachelor's in Government and International Relations"},'UADE']];
 const langs=[[{es:'Español',en:'Spanish'},100,{es:'Nativo',en:'Native'}],[{es:'Inglés',en:'English'},85,'C1'],[{es:'Portugués',en:'Portuguese'},18,'A1'],[{es:'Latín',en:'Latin'},18,'A1']];
 
 /* render all text */
@@ -409,14 +460,14 @@ const render=()=>{
   root.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>{const v=L(T[el.dataset.t]);if(el.dataset.html)el.innerHTML=v;else el.textContent=v});
   $('lang').textContent=lang==='es'?'EN':'ES';$('lang').setAttribute('aria-label',lang==='es'?'Switch to English':'Cambiar a español');
-  $('mode').setAttribute('aria-label',lang==='es'?'Cambiar modo día/noche':'Toggle light/dark mode');
   document.querySelectorAll('a.dl').forEach(a=>a.href=lang==='es'?'CV_ZoePaz_ES.pdf':'CV_ZoePaz_EN.pdf');
   drawHero();
   $('jobs').innerHTML=jobs.map(j=>`<article class="job"><div class="when">${j.now?`<b>${lang==='es'?'Actual':'Current'}</b>`:''}${e(L(j.w))}</div><div><h3>${e(L(j.r))}</h3><div class="org">${e(L(j.o))}</div><ul>${j.b.map(x=>`<li>${e(L(x))}</li>`).join('')}</ul><div class="chips">${j.c.map(x=>`<span>${e(L(x))}</span>`).join('')}</div></div></article>`).join('');
   tabs.innerHTML=[['all',{es:'Todos',en:'All'}],...Object.entries(F)].map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="false">${e(L(v))}<small>${k==='all'?prj.length:prj.filter(p=>p.f===k).length}</small></button>`).join('');
-  cards.innerHTML=prj.map(p=>`<article class="card" data-f="${p.f}"><span class="k">${e(L(F[p.f]))}</span><h3>${e(L(p.t))}</h3><p>${e(L(p.d))}</p><div class="chips"><span>${e(L(p.k))}</span></div>${p.url?`<a class="btn sm" href="${p.url}" target="_blank" rel="noopener noreferrer">${lang==='es'?'Ver en GitHub':'View on GitHub'} →</a>`:`<button class="btn sm" type="button" data-demo="${p.demo}">${lang==='es'?'Ver demo':'View demo'} →</button>`}</article>`).join('');applyFilter();
-  $('cols').innerHTML=cols.map(c=>`<div class="col"><h3>${e(L(c.h))}</h3><ul>${c.l.map(([a,b])=>`<li><strong>${e(L(a))}</strong>${L(b)?' · '+e(L(b)):''}</li>`).join('')}</ul></div>`).join('');
-  $('edu').innerHTML=edu.map(([a,b])=>`<div><b>${e(L(a))}</b><span>${e(L(b))}</span></div>`).join('');
+  cards.innerHTML=prj.map((p,i)=>`<article class="card" data-f="${p.f}"><span class="k">${e(L(F[p.f]))}</span><h3>${e(L(p.t))}</h3><dl class="case">${cases[i].map((x,j)=>`<dt>${L(CL)[j]}</dt><dd>${e(L(x))}</dd>`).join('')}</dl><div class="chips"><span>${e(L(p.k))}</span></div>${p.url?`<a class="btn sm" href="${p.url}" target="_blank" rel="noopener noreferrer">${lang==='es'?'Ver en GitHub':'View on GitHub'} →</a>`:`<button class="btn sm" type="button" data-demo="${p.demo}">${lang==='es'?'Ver demo':'View demo'} →</button>`}</article>`).join('');applyFilter();
+  $('svc').innerHTML=svc.map(([a,b])=>`<div><h3>${e(L(a))}</h3><p>${e(L(b))}</p></div>`).join('');$('steps2').innerHTML=steps2.map(x=>`<li>${e(L(x))}</li>`).join('');
+  $('cols').innerHTML=cols.map(([a,b,c])=>`<div><b>${e(L(a))}${L(b)?`<small>${e(L(b))}</small>`:''}</b><span>${e(L(c))}</span></div>`).join('');$('also').textContent=L(also);
+  $('edu').innerHTML=edu.map(([w,t,o])=>`<article class="job"><div class="when">${e(L(w))}</div><div><h3>${e(L(t))}</h3><div class="org">${e(o)}</div></div></article>`).join('');
   $('langs').innerHTML=langs.map(([a,w,b])=>`<div class="lg"><span>${e(L(a))}</span><div class="bar"><i style="width:${w}%"></i></div><span>${e(L(b))}</span></div>`).join('');
   $('ok').textContent='';
   if(window.cvDemos)window.cvDemos.render();
@@ -424,7 +475,6 @@ const render=()=>{
 tabs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;filt=b.dataset.f;applyFilter()});
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(err){}};
 $('lang').addEventListener('click',()=>{lang=lang==='es'?'en':'es';save('lang',lang);render()});
-$('mode').addEventListener('click',()=>{const m=root.dataset.mode==='light'?'dark':'light';root.dataset.mode=m;save('mode',m)});
 $('copy').addEventListener('click',async()=>{const ok=$('ok');try{await navigator.clipboard.writeText(mail);ok.textContent=lang==='es'?'Mail copiado.':'Email copied.'}catch(err){ok.textContent=lang==='es'?'No se pudo copiar; seleccioná el mail de arriba.':'Could not copy; select the email above.'}});
 render();
 }
